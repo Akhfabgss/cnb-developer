@@ -1,6 +1,7 @@
 import BlurText from '@/components/ui/blur-text'
 import GridPattern from '@/components/ui/grid-pattern'
 import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from '@/components/ui/marquee'
+import { Globe, Smartphone, Briefcase, Settings } from 'lucide-react'
 
 export default function Home() {
   return (
@@ -56,7 +57,7 @@ export default function Home() {
 
       {/* Our Clients Section */}
       <section className="w-full py-20 px-4 md:px-8 bg-primary-light relative">
-        <div className="max-w-6xl mx-auto">
+        <div className="w-full mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
               Dipercaya oleh Berbagai Industri
@@ -82,7 +83,7 @@ export default function Home() {
                 'hero.png',
               ].map((logo, i) => (
                 <MarqueeItem key={i} className="mx-6">
-                  <div className="flex items-center justify-center h-24 w-32  grayscale opacity-80 hover:opacity-100 transition-opacity overflow-hidden ">
+                  <div className="flex items-center justify-center h-32 w-48  grayscale opacity-80 hover:opacity-100 transition-opacity overflow-hidden ">
                     <img 
                       src={`/${logo}`} 
                       alt={`Client ${i + 1}`}
@@ -97,8 +98,157 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About Us */}
+      <section className="w-full py-20 px-4 md:px-8 bg-gray-50  relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-start gap-12 ">
+            {/* Left Content */}
+            <div className="flex flex-col justify-center space-y-6">
+              <hr className='border-gray-900 border-2 w-1/2' />
+              <div>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                  Tentang <span className="text-primary">Kodehana</span>
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                </p>
+                <p className="text-gray-600 leading-relaxed">
+                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                </p>
+              </div>
+            </div>
+
+            {/* Right - Image Carousel */}
+            <div className="relative">
+              <div className="relative rounded-2xl overflow-hidden h-96  bg-gray-200 group">
+                {/* Main Image */}
+                <img
+                  src="/hero.png"
+                  alt="About Kodehana"
+                  className="w-full h-full object-cover"
+                />
+
+                {/* Image Overlay Cards */}
+                <div className="absolute bottom-4 left-4 right-4 flex gap-3 justify-center">
+                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg p-2 flex items-center justify-center">
+                    <img src="/hero.png" alt="Card 1" className="w-full h-full object-cover rounded" />
+                  </div>
+                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg p-2 flex items-center justify-center">
+                    <img src="/hero.png" alt="Card 2" className="w-full h-full object-cover rounded" />
+                  </div>
+                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg p-2 flex items-center justify-center">
+                    <img src="/hero.png" alt="Card 3" className="w-full h-full object-cover rounded" />
+                  </div>
+                </div>
+
+                {/* Navigation Arrows */}
+                <button className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition opacity-0 group-hover:opacity-100 duration-300">
+                  <span className="text-gray-900 font-bold">‹</span>
+                </button>
+                <button className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition opacity-0 group-hover:opacity-100 duration-300">
+                  <span className="text-gray-900 font-bold">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Services - Bento Grid */}
+      <section className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Layanan Kami
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+            {/* Website Development - Large */}
+            <div 
+              className="md:col-span-2 border-2 border-dashed border-gray-200 md:row-span-2 rounded-2xl p-8 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
+              style={{
+                backgroundImage: 'url(/hero.png)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              <div className="absolute inset-0 backdrop-blur-xs group-hover:backdrop-blur-none rounded-2xl transition-all duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none rounded-2xl"></div>
+              <div className="relative z-10">
+                <div className="w-16 h-16  rounded-full flex items-center justify-center mb-4 opacity-90 group-hover:opacity-100 transition-opacity">
+                  <Globe className="w-14 h-14 text-gray-900" />
+                </div>
+                <h3 className="text-3xl font-bold mb-3 text-gray-900">Website Development</h3>
+                <p className="text-gray-800 leading-relaxed">Landing page yang konversif hingga E-commerce yang kompleks.</p>
+              </div>
+            </div>
+
+            {/* Mobile App Development */}
+            <div 
+              className="md:row-span-2 border-2 border-dashed border-gray-200 rounded-2xl p-6 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
+              style={{
+                backgroundImage: 'url(/mobile-service.webp)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              <div className="absolute inset-0 backdrop-blur-xs group-hover:backdrop-blur-none rounded-2xl transition-all duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none rounded-2xl"></div>
+              <div className="relative z-10">
+                <div className="w-14 h-14  rounded-full flex items-center justify-center mb-4 opacity-90 group-hover:opacity-100 transition-opacity">
+                  <Smartphone className="w-14 h-14 text-gray-900" />
+                </div>
+                <h3 className="text-xl font-bold mb-3 text-gray-900">Mobile App</h3>
+                <p className="text-sm text-gray-800 leading-relaxed">Aplikasi Android & iOS dengan pengalaman pengguna yang mulus.</p>
+              </div>
+            </div>
+
+            {/* Bisnis Digital */}
+            <div 
+              className="border-2 border-dashed border-gray-200 rounded-2xl p-6 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
+              style={{
+                backgroundImage: 'url(/hero.png)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              <div className="absolute inset-0 backdrop-blur-xs group-hover:backdrop-blur-none rounded-2xl transition-all duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none rounded-2xl"></div>
+              <div className="relative z-10">
+                <div className="w-14 h-14  rounded-full flex items-center justify-center mb-4 opacity-90 group-hover:opacity-100 transition-opacity">
+                  <Briefcase className="w-14 h-14 text-gray-900" />
+                </div>
+                <h3 className="text-xl font-bold mb-3 text-gray-900">Bisnis Digital</h3>
+                <p className="text-sm text-gray-800 leading-relaxed">Strategi digital untuk maksimalkan ROI.</p>
+              </div>
+            </div>
+
+            {/* Custom Software - Wide */}
+            <div 
+              className="md:col-span-2 border-2 border-dashed border-gray-200 rounded-2xl p-8 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
+              style={{
+                backgroundImage: 'url(/hero.png)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              <div className="absolute inset-0 backdrop-blur-xs group-hover:backdrop-blur-none rounded-2xl transition-all duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none rounded-2xl"></div>
+              <div className="relative z-10">
+                <div className="w-16 h-16  rounded-full flex items-center justify-center mb-4 opacity-90 group-hover:opacity-100 transition-opacity">
+                  <Settings className="w-14 h-14 text-gray-900" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3 text-gray-900">Custom Software</h3>
+                <p className="text-gray-800 leading-relaxed">Solusi perangkat lunak spesifik untuk kebutuhan operasional unik Anda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Portfolio Section */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-100 relative">
+      <section className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-sm font-semibold tracking-wider mb-4 text-primary">
@@ -119,17 +269,17 @@ export default function Home() {
               {
                 title: 'Mobile Banking App',
                 category: 'Mobile App',
-                color: 'from-purple-500 to-purple-600',
+                color: 'from-gray-700 to-gray-800',
               },
               {
                 title: 'SaaS Dashboard',
                 category: 'Web & UI/UX',
-                color: 'from-green-500 to-green-600',
+                color: 'from-gray-600 to-gray-700',
               },
               {
                 title: 'Travel Booking App',
                 category: 'Mobile App',
-                color: 'from-orange-500 to-orange-600',
+                color: 'from-gray-800 to-gray-900',
               },
             ].map((project, i) => (
               <div
