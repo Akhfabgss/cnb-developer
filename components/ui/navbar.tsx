@@ -40,7 +40,7 @@ export function Navbar() {
           isScrolled ? 'text-xl' : 'text-2xl'
         }`}>
           
-          <img src="logo.png" className={`transition-all duration-500 ${isScrolled ? 'w-32' : 'w-40'}`} alt="Kodehana Logo" />
+          <img src="/logo.png" className={`transition-all duration-500 ${isScrolled ? 'w-32' : 'w-40'}`} alt="Kodehana Logo" />
         </Link>
 
         {/* Desktop Navigation */}

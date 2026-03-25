@@ -1,0 +1,28 @@
+{
+    "portofolios": [
+    {
+      "id": 1,
+      "title": "Mauna",
+      "description": "adalah aplikasi berbasis web yang dirancang untuk menjembatani komunikasi antara teman tuli dan masyarakat umum.",
+      "image": "/portofolio/mauna.png",
+      "slug": "mauna",
+      "link": "https://www.example.com/portofolio1"
+    },
+    {
+      "id": 2,
+      "title": "Mobile App for Food Delivery Service",
+      "description": "Created a cross-platform mobile app with Flutter, enabling users to order food from local restaurants, which led to a 25% growth in user base within the first three months.",
+      "image": "/images/portfolio/mobile-app-food-delivery.jpg",
+      "slug": "mobile-app-food-delivery",
+      "link": "https://www.example.com/portofolio2"
+    },
+    {
+      "id": 3,
+      "title": "Custom CRM System for Real Estate Agency",
+      "description": "Built a custom CRM system using Django and PostgreSQL, streamlining the client's lead management process and improving customer retention by 20%.",
+      "image": "/images/portfolio/custom-crm-real-estate.jpg",
+      "slug": "custom-crm-real-estate",
+      "link": "https://www.example.com/portofolio3"
+    }
+  ]
+}

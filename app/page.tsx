@@ -1,6 +1,7 @@
 import BlurText from '@/components/ui/blur-text'
 import GridPattern from '@/components/ui/grid-pattern'
 import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from '@/components/ui/marquee'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { Globe, Smartphone, Briefcase, Settings } from 'lucide-react'
 
 export default function Home() {
@@ -104,7 +105,6 @@ export default function Home() {
           <div className="flex items-start gap-12 ">
             {/* Left Content */}
             <div className="flex flex-col justify-center space-y-6">
-              <hr className='border-gray-900 border-2 w-1/2' />
               <div>
                 <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
                   Tentang <span className="text-primary">Kodehana</span>
@@ -248,87 +248,301 @@ export default function Home() {
       </section>
 
       {/* Portfolio Section */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
+      <section className="w-full py-20 px-4 md:px-8 bg-primary rounded-4xl relative">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-sm font-semibold tracking-wider mb-4 text-primary">
-              PORTFOLIO KAMI
+          {/* Header */}
+          <div className="mb-16">
+            <div className="flex items-center gap-4 mb-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-white">
+                Portfolio
+              </h2>
+            </div>
+            <p className="text-lg text-blue-100">
+              Berikut adalah beberapa project yang pernah di kerjakan oleh kodehana
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
-              Proyek-Proyek Terbaru
-            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Filter Buttons */}
+          <div className="flex flex-wrap gap-3 mb-12">
+            {['All', 'Website', 'Mobile App', 'AI'].map((filter, i) => (
+              <button
+                key={i}
+                className={`px-6 py-2 rounded-full font-semibold transition duration-300 ${
+                  i === 0
+                    ? 'bg-white text-primary'
+                    : 'border-2 border-white text-white hover:bg-white hover:text-primary'
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+
+          {/* Portfolio Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {[
               {
-                title: 'E-Commerce Platform',
-                category: 'Web Development',
-                color: 'from-[#04376E] via-[#04376E] to-[#04376E]',
+                title: 'Santorini Villa',
+                description: 'Luxury villa overlooking the Aegean Sea, offering stunning views and a world-class amenity.',
+                image: '/hero.png',
               },
               {
-                title: 'Mobile Banking App',
-                category: 'Mobile App',
-                color: 'from-gray-700 to-gray-800',
+                title: 'Swiss Chalet',
+                description: 'Cosy wooden chalet nestled in the Swiss Alps, perfect for a relaxing mountain retreat.',
+                image: '/hero.png',
               },
               {
-                title: 'SaaS Dashboard',
-                category: 'Web & UI/UX',
-                color: 'from-gray-600 to-gray-700',
+                title: 'Nama Project',
+                description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod',
+                image: '/mobile-service.webp',
               },
-              {
-                title: 'Travel Booking App',
-                category: 'Mobile App',
-                color: 'from-gray-800 to-gray-900',
-              },
+              
             ].map((project, i) => (
               <div
                 key={i}
-                className={`bg-gradient-to-br ${project.color} rounded-2xl p-12 h-64 flex flex-col justify-between text-white hover:shadow-xl transition-shadow duration-300 cursor-pointer`}
+                className="rounded-3xl border border-primary shadow-2xl  overflow-hidden cursor-pointer h-96 flex flex-col justify-end hover:shadow-2xl transition-all duration-500 group relative"
+                style={{
+                  backgroundImage: `url(${project.image})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                }}
               >
-                <div>
-                  <p className="text-sm font-semibold opacity-80 mb-2">
-                    {project.category}
-                  </p>
-                  <h3 className="text-2xl font-bold">{project.title}</h3>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">→</span>
-                  <span className="text-sm font-semibold">Lihat Detail</span>
+                {/* Image Blur Overlay - becomes clearer on hover */}
+                <div className="absolute inset-0 backdrop-blur-xs group-hover:backdrop-blur-none rounded-3xl transition-all duration-300"></div>
+
+                {/* Semi-transparent dark overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent pointer-events-none rounded-3xl"></div>
+
+                {/* Content */}
+                <div className="relative z-10 p-8 flex flex-col justify-end">
+                  {/* Title & Description */}
+                  <div className="space-y-3">
+                    <h3 className="text-2xl font-bold text-white">
+                      {project.title}
+                    </h3>
+                    <p className="text-gray-100 text-sm leading-relaxed">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  {/* Detail Link with Hover Animation */}
+                  <div className="w-full mt-6 relative h-6 flex items-center  overflow-hidden">
+                    {/* Hover Text with Underline */}
+                    <span className="absolute text-white font-semibold transition-all duration-300 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 relative">
+                      Lihat detail
+                      <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
+                    </span>
+                  </div>
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* View More Button */}
+          <div className="flex justify-center">
+            <button className="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-primary transition duration-300">
+              Lihat Selengkapnya
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gradient-to-r from-primary to-primary">
+      {/* FAQ Section */}
+      <section className="w-full py-20 px-4 md:px-8 bg-white relative">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center text-white">
-            {[
-              { number: '100+', label: 'Klien Puas' },
-              { number: '200+', label: 'Proyek Selesai' },
-              { number: '3+', label: 'Tahun Pengalaman' },
-              { number: '50+', label: 'Tim Developer' },
-            ].map((stat, i) => (
-              <div key={i} className="space-y-2">
-                <p className="text-4xl font-bold">{stat.number}</p>
-                <p className="text-blue-50">{stat.label}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Left Content */}
+            <div className="flex flex-col justify-center space-y-6">
+              <div>
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                  Pertanyaan Paling Populer
+                </h2>
+                <p className="text-gray-600 leading-relaxed mb-8">
+                  Tidak Menemukan Jawaban? Anda dapat bertanya dengan customer service kami disini
+                </p>
+                <button className="bg-primary hover:bg-primary-dark text-white font-bold py-3 px-8 rounded-lg transition duration-300">
+                  Hubungi Kami
+                </button>
               </div>
-            ))}
+            </div>
+
+            {/* Right Content - Accordion */}
+            <div>
+              <Accordion className="space-y-3">
+                <AccordionItem value="item-1">
+                  <AccordionTrigger className="bg-gray-50 hover:bg-gray-100 px-6 py-4 rounded-lg font-semibold text-gray-900 transition-all duration-300">
+                    Apa itu Kodehana dan apa layanan yang ditawarkan?
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 py-4 text-gray-600 bg-gray-50 rounded-lg">
+                    Kodehana adalah creative IT agency yang menyediakan solusi digital lengkap termasuk website development, mobile app development, dan digital business solutions.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-2">
+                  <AccordionTrigger className="bg-gray-50 hover:bg-gray-100 px-6 py-4 rounded-lg font-semibold text-gray-900 transition-all duration-300">
+                    Berapa lama durasi pengerjaan project?
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 py-4 text-gray-600 bg-gray-50 rounded-lg">
+                    Durasi pengerjaan project bergantung pada kompleksitas dan scope project. Biasanya berkisar antara 2-6 bulan untuk project skala menengah.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-3">
+                  <AccordionTrigger className="bg-gray-50 hover:bg-gray-100 px-6 py-4 rounded-lg font-semibold text-gray-900 transition-all duration-300">
+                    Apakah ada proses konsultasi gratis?
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 py-4 text-gray-600 bg-gray-50 rounded-lg">
+                    Ya, kami menyediakan sesi konsultasi gratis untuk memahami kebutuhan dan goals bisnis Anda sebelum membuat proposal project.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-4">
+                  <AccordionTrigger className="bg-gray-50 hover:bg-gray-100 px-6 py-4 rounded-lg font-semibold text-gray-900 transition-all duration-300">
+                    Apakah ada support setelah project selesai?
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 py-4 text-gray-600 bg-gray-50 rounded-lg">
+                    Ya, kami menyediakan maintenance dan support package setelah project selesai untuk memastikan website atau app Anda tetap optimal.
+                  </AccordionContent>
+                </AccordionItem>
+
+                <AccordionItem value="item-5">
+                  <AccordionTrigger className="bg-gray-50 hover:bg-gray-100 px-6 py-4 rounded-lg font-semibold text-gray-900 transition-all duration-300">
+                    Bagaimana cara mencairkan budget project?
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 py-4 text-gray-600 bg-gray-50 rounded-lg">
+                    Budget project dapat dicairkan secara bertahap sesuai dengan milestone yang telah disepakati bersama. Kami juga menerima berbagai metode pembayaran.
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonial Marquee Section */}
+      <section className="w-full py-20 px-4 md:px-8 bg-white relative overflow-hidden">
+        <div className="max-w-6xl mx-auto">
+          {/* Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              Apa Kata Klien Kami
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Dengarkan pengalaman langsung dari klien-klien kami yang telah merasakan perubahan signifikan dalam bisnis mereka.
+            </p>
+          </div>
+
+          {/* Testimonial Marquee */}
+          <div className="relative flex w-full flex-col items-center justify-center overflow-hidden py-8 gap-8">
+            {/* First Row - Left to Right */}
+            <Marquee>
+              <MarqueeFade side="left" className="from-white to-transparent" />
+              <MarqueeContent speed={30} pauseOnHover>
+                {[
+                  {
+                    name: 'Ken Masters',
+                    username: '@kmasters',
+                    body: 'Produktivitas kami meningkat hampir dua kali lipat sejak onboarding. Fitur otomasi menghilangkan tugas repetitif, memungkinkan tim fokus pada pengembangan.',
+                  },
+                  {
+                    name: 'Kira Athrun',
+                    username: '@kathrun',
+                    body: 'Yang mengejutkan kami adalah seberapa cepat tim beradaptasi. Kurva pembelajaran minimal, dokumentasi sangat baik, dan fitur powerful untuk perusahaan SaaS modern.',
+                  },
+                  {
+                    name: 'Lirael Nassun',
+                    username: '@lnassun',
+                    body: 'Ini adalah salah satu tools SaaS paling reliable yang telah kami adopsi. UI intuitif, integrasi seamless, dan menghemat banyak jam kerja setiap minggu.',
+                  },
+                  {
+                    name: 'Jessica',
+                    username: '@jessica',
+                    body: 'Pindah ke platform ini mempermudah workflow kami. Setup effortless, performa langsung meningkat, dan tim ship features lebih cepat.',
+                  },
+                ].map((review, i) => (
+                  <MarqueeItem key={`review-1-${i}`} className="mx-4">
+                    <div className="w-80 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300">
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white font-bold text-lg">
+                            {review.name.charAt(0)}
+                          </div>
+                          <div className="flex flex-col">
+                            <p className="text-sm font-bold text-gray-900">{review.name}</p>
+                            <p className="text-xs text-gray-500">{review.username}</p>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 leading-relaxed line-clamp-3">
+                          "{review.body}"
+                        </p>
+                      </div>
+                    </div>
+                  </MarqueeItem>
+                ))}
+              </MarqueeContent>
+              <MarqueeFade side="right" className="from-white to-transparent" />
+            </Marquee>
+
+            {/* Second Row - Right to Left */}
+            <Marquee>
+              <MarqueeFade side="left" className="from-white to-transparent" />
+              <MarqueeContent speed={30} pauseOnHover reverse>
+                {[
+                  {
+                    name: 'Jenny',
+                    username: '@jenny',
+                    body: 'Kami evaluasi multiple solutions, tapi ini langsung menonjol. Cepat, scalable, dan thoughtfully designed untuk growing teams.',
+                  },
+                  {
+                    name: 'Alex Rivera',
+                    username: '@alexrivera',
+                    body: 'Onboarding process sangat smooth. Tim kami productive dari hari pertama. Support team juga very responsive dan helpful.',
+                  },
+                  {
+                    name: 'Maria Santos',
+                    username: '@mariasantos',
+                    body: 'ROI yang kami dapat jauh melebihi ekspektasi. Investasi terbaik untuk infrastruktur teknologi perusahaan kami.',
+                  },
+                  {
+                    name: 'David Park',
+                    username: '@davidpark',
+                    body: 'Tidak ada learning curve yang steep. Dashboard intuitif dan dokumentasi lengkap membuat semuanya sangat mudah.',
+                  },
+                ].map((review, i) => (
+                  <MarqueeItem key={`review-2-${i}`} className="mx-4">
+                    <div className="w-80 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl p-6 border border-gray-200 shadow-md hover:shadow-lg transition-all duration-300">
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary-light to-primary flex items-center justify-center text-white font-bold text-lg">
+                            {review.name.charAt(0)}
+                          </div>
+                          <div className="flex flex-col">
+                            <p className="text-sm font-bold text-gray-900">{review.name}</p>
+                            <p className="text-xs text-gray-500">{review.username}</p>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 leading-relaxed line-clamp-3">
+                          "{review.body}"
+                        </p>
+                      </div>
+                    </div>
+                  </MarqueeItem>
+                ))}
+              </MarqueeContent>
+              <MarqueeFade side="right" className="from-white to-transparent" />
+            </Marquee>
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-50">
+      <section className="w-full py-20 px-4 md:px-8 bg-primary-light ">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
               Siap Mengembangkan Bisnis Anda?
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-50">
               Hubungi kami sekarang dan dapatkan konsultasi gratis untuk solusi digital terbaik
             </p>
           </div>
@@ -336,53 +550,11 @@ export default function Home() {
             <button className="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors duration-300">
               Konsultasi Gratis
             </button>
-            <button className="px-8 py-4 bg-white text-primary font-semibold rounded-lg border-2 border-primary hover:bg-gray-50 transition-colors duration-300">
-              Lihat Portfolio
-            </button>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="w-full py-12 px-4 md:px-8 bg-gray-900 text-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <p className="font-bold text-lg mb-2">Kodehana</p>
-              <p className="text-gray-400 text-sm">
-                Creative IT Agency untuk solusi digital
-              </p>
-            </div>
-            <div>
-              <p className="font-semibold mb-4">Produk</p>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition">Website</a></li>
-                <li><a href="#" className="hover:text-white transition">Aplikasi</a></li>
-                <li><a href="#" className="hover:text-white transition">UI Kit</a></li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-semibold mb-4">Perusahaan</p>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition">Tentang</a></li>
-                <li><a href="#" className="hover:text-white transition">Blog</a></li>
-                <li><a href="#" className="hover:text-white transition">Kontak</a></li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-semibold mb-4">Sosial Media</p>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><a href="#" className="hover:text-white transition">Instagram</a></li>
-                <li><a href="#" className="hover:text-white transition">LinkedIn</a></li>
-                <li><a href="#" className="hover:text-white transition">Twitter</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
-            <p>&copy; 2024 Kodehana. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+      
     </div>
   );
 }
