@@ -9,7 +9,7 @@ export default function Home() {
     <div className="w-full">
       {/* Hero Section */}
       <section className="w-full pt-20 md:pt-32 px-4 md:px-8 mx-auto bg-white relative overflow-hidden">
-        <div className="max-w-[1200px] mx-auto relative z-10">
+        <div className="max-w-[1200px] mx-auto relative z-10 mt-16 md:mt-0">
           {/* Title */}
           <div className="text-center mb-8 md:mb-12">
             <BlurText

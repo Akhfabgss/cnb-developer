@@ -29,8 +29,8 @@ export default async function PortfolioPage() {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="w-full pt-20 md:pt-32 px-4 md:px-8 mx-auto bg-gradient-to-b from-white to-gray-50 relative overflow-hidden min-h-[300px] flex flex-col justify-center">
-        <div className="max-w-6xl mx-auto text-center mb-16">
+      <section className="w-full pt-20 md:pt-32 px-4 md:px-8 mx-auto  bg-gradient-to-b from-white to-gray-50 relative overflow-hidden min-h-[300px] flex flex-col justify-center">
+        <div className="max-w-6xl mx-auto text-center mb-16 mt-16 md:mt-0">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
             <span className="text-primary">Portfolio</span> Kami
           </h1>

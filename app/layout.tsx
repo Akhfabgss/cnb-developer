@@ -66,7 +66,7 @@ export default function RootLayout({
                   <div className="space-y-4">
                     <h4 className="font-semibold text-gray-900">Perusahaan</h4>
                     <ul className="space-y-2">
-                      <li><a href="#" className="text-gray-600 hover:text-primary transition">Portfolio</a></li>
+                      <li><a href="/portofolio" className="text-gray-600 hover:text-primary transition">Portfolio</a></li>
                       <li><a href="#" className="text-gray-600 hover:text-primary transition">Berita</a></li>
                       <li><a href="#" className="text-gray-600 hover:text-primary transition">Contact</a></li>
                     </ul>

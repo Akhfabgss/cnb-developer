@@ -291,22 +291,11 @@ export default function PortfolioDetailPage() {
 
   return (
     <div className="w-full">
-      {/* Header */}
-      <section className="w-full pt-8 md:pt-12 px-4 md:px-8 mx-auto bg-white">
-        <div className="max-w-4xl mx-auto">
-          <Link
-            href="/portofolio"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary-dark transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Kembali ke Portfolio
-          </Link>
-        </div>
-      </section>
+      
 
       {/* Thumbnail */}
       {frontMatter.thumbnail && (
-        <section className="w-full px-4 md:px-8 mx-auto bg-white">
+        <section className="w-full px-4 md:px-8 mx-auto bg-white mt-40">
           <div className="max-w-4xl mx-auto">
             <div className="relative overflow-hidden rounded-2xl bg-gray-100 aspect-video mb-8">
               <Image

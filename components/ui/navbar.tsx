@@ -21,7 +21,7 @@ export function Navbar() {
     { label: 'Home', href: '#' },
     { label: 'About', href: '#' },
     { label: 'Service', href: '#' },
-    { label: 'Portfolio', href: '#' },
+    { label: 'Portfolio', href: '/portofolio' },
     { label: 'Berita', href: '#' },
     { label: 'Contact', href: '#' },
   ];
