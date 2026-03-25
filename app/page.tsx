@@ -486,7 +486,7 @@ export default function Home() {
             {/* Second Row - Right to Left */}
             <Marquee>
               <MarqueeFade side="left" className="from-white to-transparent" />
-              <MarqueeContent speed={30} pauseOnHover reverse>
+              <MarqueeContent speed={30} pauseOnHover>
                 {[
                   {
                     name: 'Jenny',
