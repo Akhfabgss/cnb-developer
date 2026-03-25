@@ -127,27 +127,7 @@ export default function Home() {
                   alt="About Kodehana"
                   className="w-full h-full object-cover"
                 />
-
-                {/* Image Overlay Cards */}
-                <div className="absolute bottom-4 left-4 right-4 flex gap-3 justify-center">
-                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg p-2 flex items-center justify-center">
-                    <img src="/hero.png" alt="Card 1" className="w-full h-full object-cover rounded" />
-                  </div>
-                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg p-2 flex items-center justify-center">
-                    <img src="/hero.png" alt="Card 2" className="w-full h-full object-cover rounded" />
-                  </div>
-                  <div className="w-20 h-20 rounded-xl bg-white shadow-lg p-2 flex items-center justify-center">
-                    <img src="/hero.png" alt="Card 3" className="w-full h-full object-cover rounded" />
-                  </div>
-                </div>
-
-                {/* Navigation Arrows */}
-                <button className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition opacity-0 group-hover:opacity-100 duration-300">
-                  <span className="text-gray-900 font-bold">‹</span>
-                </button>
-                <button className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg hover:bg-gray-100 transition opacity-0 group-hover:opacity-100 duration-300">
-                  <span className="text-gray-900 font-bold">›</span>
-                </button>
+                
               </div>
             </div>
           </div>
