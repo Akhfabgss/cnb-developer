@@ -100,34 +100,33 @@ export default function Home() {
       </section>
 
       {/* About Us */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-50  relative">
+      <section className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
         <div className="max-w-6xl mx-auto">
-          <div className="flex items-start gap-12 ">
+          <div className="flex flex-col md:flex-row items-start gap-8 md:gap-12">
             {/* Left Content */}
-            <div className="flex flex-col justify-center space-y-6">
+            <div className="w-full md:w-1/2 flex flex-col justify-center space-y-6">
               <div>
-                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
                   Tentang <span className="text-primary">Kodehana</span>
                 </h2>
-                <p className="text-gray-600 leading-relaxed mb-4">
+                <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
                   Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
                 </p>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                   Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                 </p>
               </div>
             </div>
 
             {/* Right - Image Carousel */}
-            <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden h-96  bg-gray-200 group">
+            <div className="w-full md:w-1/2 relative">
+              <div className="relative rounded-2xl overflow-hidden h-64 md:h-80 lg:h-96 bg-gray-200 group">
                 {/* Main Image */}
                 <img
                   src="/hero.png"
                   alt="About Kodehana"
                   className="w-full h-full object-cover"
                 />
-                
               </div>
             </div>
           </div>
