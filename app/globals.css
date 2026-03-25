@@ -4,9 +4,89 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --primary: #04376E;
+  --primary-dark: #032856;
+  --primary-light: #005BAA;
+}
+
+/* Primary Color Classes */
+@layer utilities {
+  .bg-primary {
+    @apply bg-[#04376E];
+  }
+  
+  .bg-primary-dark {
+    @apply bg-[#032856];
+  }
+  
+  .bg-primary-light {
+    @apply bg-[#005BAA];
+  }
+  
+  .text-primary {
+    @apply text-[#04376E];
+  }
+  
+  .text-primary-light {
+    @apply text-[#005BAA];
+  }
+  
+  .border-primary {
+    @apply border-[#04376E];
+  }
+  
+  .border-primary-light {
+    @apply border-[#005BAA];
+  }
+  
+  .hover\:bg-primary:hover {
+    @apply bg-[#04376E];
+  }
+  
+  .hover\:bg-primary-dark:hover {
+    @apply bg-[#032856];
+  }
+  
+  .hover\:bg-primary-light:hover {
+    @apply bg-[#005BAA];
+  }
+  
+  .hover\:border-primary:hover {
+    @apply border-[#04376E];
+  }
+  
+  .from-primary {
+    @apply from-[#04376E];
+  }
+  
+  .from-primary-light {
+    @apply from-[#005BAA];
+  }
+  
+  .via-primary {
+    @apply via-[#04376E];
+  }
+  
+  .via-primary-light {
+    @apply via-[#005BAA];
+  }
+  
+  .to-primary {
+    @apply to-[#04376E];
+  }
+  
+  .to-primary-light {
+    @apply to-[#005BAA];
+  }
+}
+
+/* Text Split Animation - Removed (using BlurText component instead) */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: #04376E;
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
@@ -46,6 +126,18 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Navbar scroll animation optimization */
+nav {
+  will-change: transform, border-radius, box-shadow, width, margin, background-color;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  nav[style*="transition"] {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
 :root {
