@@ -3,6 +3,32 @@ import GridPattern from '@/components/ui/grid-pattern'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Portofolio Project',
+  description: 'Eksplorasi karya digital KodeHana, mulai dari aplikasi AI Bahasa Isyarat (Mauna) hingga solusi web modern berbasis Next.js.',
+  openGraph: {
+    title: 'Koleksi Project Digital & AI | KodeHana',
+    description: 'Lihat bagaimana kami membangun solusi inovatif dengan teknologi terbaru.',
+    url: 'https://www.kodehana.com/portofolio',
+    type: 'website',
+    images: [
+      {
+        url: '/og-portfolio.png',
+        width: 1200,
+        height: 630,
+        alt: 'Daftar Portofolio KodeHana',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Portofolio Digital KodeHana',
+    description: 'Showcase project Next.js, AI, dan Machine Learning.',
+    images: ['/og-portfolio.png'],
+  },
+}
 
 interface Portfolio {
   id: number

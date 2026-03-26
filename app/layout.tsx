@@ -18,9 +18,50 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kodehana",
-  description: "Kodehana adalah perusahaan pengembangan perangkat lunak yang berfokus pada pembuatan solusi digital inovatif untuk bisnis. Kami menyediakan layanan pengembangan web, aplikasi mobile, dan solusi teknologi lainnya untuk membantu klien kami tumbuh dan sukses di era digital.",
-};
+  // 1. Dasar & Brand
+  title: {
+    default: 'KodeHana - Solusi Digital Modern untuk Bisnis Anda',
+    template: '%s | KodeHana' // Otomatis nambahin "| KodeHana" di belakang judul halaman lain
+  },
+  description: 'Agency pembuatan website modern, optimasi SEO, dan implementasi Machine Learning profesional.',
+  metadataBase: new URL('https://www.kodehana.com'),
+  
+  // 2. Icon & Warna Browser
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+  
+  // 3. Open Graph Default (Jika di-share link home atau link tanpa meta)
+  openGraph: {
+    title: 'KodeHana - Solusi Digital Modern untuk Bisnis Anda',
+    description: 'Solusi digital modern untuk bisnis Anda. Website, SEO, dan AI profesional.',
+    url: 'https://www.kodehana.com',
+    siteName: 'KodeHana',
+    locale: 'id_ID',
+    type: 'website',
+    images: [
+      {
+        url: '/web.png', // Pastikan file 1200x630px ada di public/
+        width: 1200,
+        height: 630,
+        alt: 'KodeHana Digital Solutions',
+      },
+    ],
+  },
+
+  // 4. Twitter Default
+  twitter: {
+    card: 'summary_large_image',
+    title: 'KodeHana - Digital Agency',
+    images: ['/web.png'],
+  },
+
+  // 5. Verifikasi Google (PENTING!)
+  verification: {
+    google: 'x7tkh4-BTA2eyJwpS9VM6YJLJCwWYiZUrTdRIO3UMAI',
+  },
+}
 
 export default function RootLayout({
   children,
@@ -32,7 +73,7 @@ export default function RootLayout({
       lang="en"
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Navbar />
         <main className="flex-1">
           {children}

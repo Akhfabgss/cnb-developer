@@ -26,6 +26,25 @@ interface PortfolioDetail {
   content: string
 }
 
+// Extract first paragraph as description
+function extractDescription(content: string, maxLength: number = 160): string {
+  const lines = content.split('\n')
+  let description = ''
+  
+  for (const line of lines) {
+    const trimmed = line.trim()
+    // Skip markdown syntax
+    if (trimmed && !trimmed.startsWith('#') && !trimmed.startsWith('*') && !trimmed.startsWith('>')) {
+      description += trimmed + ' '
+      if (description.length >= maxLength) {
+        return description.substring(0, maxLength).trim() + '...'
+      }
+    }
+  }
+  
+  return description.trim()
+}
+
 function parseFrontMatter(str: string): FrontMatter {
   const data: any = {}
   const lines = str.split('\n')
@@ -161,7 +180,7 @@ export default function PortfolioDetailPage() {
 
             <div className="flex flex-wrap gap-4 mb-6">
               {frontMatter.date && (
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-gray-600" suppressHydrationWarning>
                   📅 {new Date(frontMatter.date).toLocaleDateString('id-ID', {
                     year: 'numeric',
                     month: 'long',
