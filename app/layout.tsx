@@ -56,10 +56,13 @@ export const metadata: Metadata = {
     title: 'KodeHana - Digital Agency',
     images: ['/web.png'],
   },
-
+  
   // 5. Verifikasi Google (PENTING!)
   verification: {
     google: 'x7tkh4-BTA2eyJwpS9VM6YJLJCwWYiZUrTdRIO3UMAI',
+    other: {
+      'msvalidate.01': ['05F5E73A7CDB66725EC5AF309F4D66E1'],
+    },
   },
 }
 
