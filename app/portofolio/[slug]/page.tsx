@@ -5,6 +5,9 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, ExternalLink, Play } from 'lucide-react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import rehypeRaw from 'rehype-raw'
 
 interface FrontMatter {
   title: string
@@ -67,169 +70,6 @@ function parseMarkdown(content: string): { frontMatter: FrontMatter; content: st
     frontMatter,
     content: markdownContent.trim(),
   }
-}
-
-function parseInlineMarkdown(text: string) {
-  // Handle inline code first
-  let result = text.split(/(`[^`]+`)/g).map((segment, i) => {
-    if (segment.startsWith('`') && segment.endsWith('`')) {
-      return (
-        <code key={i} className="bg-gray-100 px-2 py-1 rounded text-sm text-gray-800">
-          {segment.slice(1, -1)}
-        </code>
-      )
-    }
-    return segment
-  })
-
-  // Handle bold and italic
-  result = result.map((segment, i) => {
-    if (typeof segment !== 'string') return segment
-
-    const parts = []
-    let lastIndex = 0
-    const boldRegex = /\*\*(.+?)\*\*/g
-    const italicRegex = /\*(.+?)\*/g
-
-    // First handle bold (takes precedence)
-    let match
-    const boldMatches = []
-    while ((match = boldRegex.exec(segment)) !== null) {
-      boldMatches.push({ start: match.index, end: match.index + match[0].length, content: match[1], type: 'bold' })
-    }
-
-    // Then handle italic, but skip if it's inside bold
-    let fullText = segment
-    for (const boldMatch of boldMatches) {
-      fullText = fullText.substring(0, boldMatch.start) + 'BOLD_PLACEHOLDER' + fullText.substring(boldMatch.end)
-    }
-
-    let tempIndex = 0
-    let textParts = []
-    let prevIndex = 0
-
-    for (const match of boldMatches) {
-      if (match.start > prevIndex) {
-        textParts.push(segment.substring(prevIndex, match.start))
-      }
-      textParts.push(<strong key={`bold-${i}-${match.start}`} className="font-bold">{match.content}</strong>)
-      prevIndex = match.end
-    }
-    if (prevIndex < segment.length) {
-      textParts.push(segment.substring(prevIndex))
-    }
-
-    return <span key={i}>{textParts.length > 0 ? textParts : segment}</span>
-  })
-
-  return result
-}
-
-function MarkdownRenderer({ content }: { content: string }) {
-  const lines = content.split('\n')
-  const elements = []
-  let i = 0
-
-  while (i < lines.length) {
-    const line = lines[i]
-    const trimmedLine = line.trim()
-
-    // Skip empty lines but track them
-    if (!trimmedLine) {
-      i++
-      continue
-    }
-
-    // Headings with #
-    if (trimmedLine.startsWith('## ')) {
-      elements.push(
-        <h2 key={`h2-${i}`} className="text-2xl md:text-3xl font-bold text-gray-900 mt-8 mb-4">
-          {parseInlineMarkdown(trimmedLine.substring(3))}
-        </h2>
-      )
-    } else if (trimmedLine.startsWith('### ')) {
-      elements.push(
-        <h3 key={`h3-${i}`} className="text-xl md:text-2xl font-bold text-gray-900 mt-6 mb-3">
-          {parseInlineMarkdown(trimmedLine.substring(4))}
-        </h3>
-      )
-    }
-    // Numbered lists
-    else if (/^\d+\.\s/.test(trimmedLine)) {
-      const listItems = []
-      while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) {
-        const itemText = lines[i].trim().replace(/^\d+\.\s/, '')
-        listItems.push(
-          <li key={`li-${i}`} className="text-gray-700">
-            {parseInlineMarkdown(itemText)}
-          </li>
-        )
-        i++
-      }
-      elements.push(
-        <ol key={`list-${i}`} className="list-decimal list-inside text-gray-700 space-y-2 mb-4">
-          {listItems}
-        </ol>
-      )
-      i--
-    }
-    // Bullet lists
-    else if (trimmedLine.startsWith('* ')) {
-      const listItems = []
-      while (i < lines.length && lines[i].trim().startsWith('* ')) {
-        const itemText = lines[i].trim().substring(2)
-        listItems.push(
-          <li key={`li-${i}`} className="text-gray-700">
-            {parseInlineMarkdown(itemText)}
-          </li>
-        )
-        i++
-      }
-      elements.push(
-        <ul key={`list-${i}`} className="list-disc list-inside text-gray-700 space-y-2 mb-4">
-          {listItems}
-        </ul>
-      )
-      i--
-    }
-    // Blockquote
-    else if (trimmedLine.startsWith('> ')) {
-      elements.push(
-        <blockquote key={`quote-${i}`} className="border-l-4 border-primary pl-4 py-2 italic text-gray-700 bg-primary/5 my-4">
-          {parseInlineMarkdown(trimmedLine.substring(2))}
-        </blockquote>
-      )
-    }
-    // Section headers (bold text on its own line)
-    else if (trimmedLine.startsWith('**') && trimmedLine.endsWith('**') && trimmedLine.length < 100) {
-      elements.push(
-        <h3 key={`bold-header-${i}`} className="text-xl font-bold text-gray-900 mt-6 mb-3">
-          {parseInlineMarkdown(trimmedLine)}
-        </h3>
-      )
-    }
-    // Regular paragraphs
-    else if (trimmedLine) {
-      // Collect multiple lines into a paragraph
-      let paragraph = trimmedLine
-      i++
-      while (i < lines.length && lines[i].trim() && !lines[i].match(/^[#*\->]|^\d+\./) && !lines[i].trim().startsWith('**')) {
-        paragraph += ' ' + lines[i].trim()
-        i++
-      }
-      i-- // Back up one since we'll increment at the end of the loop
-
-      elements.push(
-        <p key={`p-${i}`} className="text-gray-700 leading-relaxed mb-4">
-          {parseInlineMarkdown(paragraph)}
-        </p>
-      )
-    }
-
-    i++
-  }
-
-  return <>{elements}</>
 }
 
 export default function PortfolioDetailPage() {
@@ -386,7 +226,6 @@ export default function PortfolioDetailPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary rounded-lg hover:bg-primary/10 transition-colors font-medium"
               >
-                
                 Repository
               </a>
             )}
@@ -404,8 +243,36 @@ export default function PortfolioDetailPage() {
           </div>
 
           {/* Markdown Content */}
-          <div className="prose max-w-none">
-            <MarkdownRenderer content={content} />
+          <div className="prose prose-sm md:prose-base max-w-none prose-headings:text-gray-900 prose-headings:font-bold prose-p:text-gray-700 prose-p:leading-relaxed prose-li:text-gray-700 prose-a:text-primary hover:prose-a:text-primary-dark prose-blockquote:border-primary prose-blockquote:text-gray-700 prose-blockquote:bg-primary/5 prose-code:bg-gray-100 prose-code:text-gray-800 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-table:border-collapse prose-table:w-full prose-td:border prose-td:border-gray-200 prose-td:px-4 prose-td:py-2 prose-th:border prose-th:border-gray-200 prose-th:px-4 prose-th:py-2 prose-th:bg-gray-100 prose-th:font-semibold">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw]}
+              components={{
+                h1: ({ node, ...props }) => <h1 className="text-4xl font-bold text-gray-900 mt-8 mb-4" {...props} />,
+                h2: ({ node, ...props }) => <h2 className="text-3xl font-bold text-gray-900 mt-8 mb-4" {...props} />,
+                h3: ({ node, ...props }) => <h3 className="text-2xl font-bold text-gray-900 mt-6 mb-3" {...props} />,
+                p: ({ node, ...props }) => <p className="text-gray-700 leading-relaxed mb-4" {...props} />,
+                ul: ({ node, ...props }) => <ul className="list-disc list-inside text-gray-700 space-y-2 mb-4" {...props} />,
+                ol: ({ node, ...props }) => <ol className="list-decimal list-inside text-gray-700 space-y-2 mb-4" {...props} />,
+                li: ({ node, ...props }) => <li className="text-gray-700" {...props} />,
+                blockquote: ({ node, ...props }) => <blockquote className="border-l-4 border-primary pl-4 py-2 italic text-gray-700 bg-primary/5 my-4" {...props} />,
+                a: ({ node, ...props }) => <a className="text-primary hover:text-primary-dark underline" target="_blank" rel="noopener noreferrer" {...props} />,
+                code: ({ node, inline, ...props }) => inline ? (
+                  <code className="bg-gray-100 px-2 py-1 rounded text-sm text-gray-800" {...props} />
+                ) : (
+                  <code className="block bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4" {...props} />
+                ),
+                pre: ({ node, ...props }) => <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4" {...props} />,
+                table: ({ node, ...props }) => <table className="border-collapse w-full my-4 border border-gray-200" {...props} />,
+                thead: ({ node, ...props }) => <thead className="bg-gray-100" {...props} />,
+                tbody: ({ node, ...props }) => <tbody {...props} />,
+                tr: ({ node, ...props }) => <tr className="border border-gray-200" {...props} />,
+                td: ({ node, ...props }) => <td className="border border-gray-200 px-4 py-2 text-gray-700" {...props} />,
+                th: ({ node, ...props }) => <th className="border border-gray-200 px-4 py-2 bg-gray-100 font-semibold text-gray-900 text-left" {...props} />,
+              }}
+            >
+              {content}
+            </ReactMarkdown>
           </div>
         </div>
       </section>

@@ -7,7 +7,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ slug
     const { slug } = await params
 
     // Read the markdown file
-    const markdownPath = join(process.cwd(), 'portofolio', `${slug}.md`)
+    const markdownPath = join(process.cwd(), 'contents', 'portofolio', `${slug}.md`)
     const content = readFileSync(markdownPath, 'utf-8')
 
     return NextResponse.json({ content })
