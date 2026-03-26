@@ -18,11 +18,11 @@ export function Navbar() {
   }, []);
 
   const navItems = [
-    { label: 'Home', href: '#' },
+    { label: 'Home', href: '/' },
     { label: 'About', href: '#' },
     { label: 'Service', href: '#' },
     { label: 'Portfolio', href: '/portofolio' },
-    { label: 'Berita', href: '#' },
+    { label: 'Berita', href: '/blog' },
     { label: 'Contact', href: '#' },
   ];
 

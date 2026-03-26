@@ -1,0 +1,14 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "slug": "hello-world",
+      "title": "lorm ipsum dolor sit amet",
+      "description": "Panduan lengkap memulai transformasi digital bisnis Anda bersama Kodehana",
+      "image": "/logo.png",
+      "date": "2024-03-20",
+      "author": "Tim Kodehana",
+      "category": ["Pengumuman"]
+    }
+  ]
+}
