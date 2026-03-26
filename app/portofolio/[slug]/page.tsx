@@ -257,10 +257,10 @@ export default function PortfolioDetailPage() {
                 li: ({ node, ...props }) => <li className="text-gray-700" {...props} />,
                 blockquote: ({ node, ...props }) => <blockquote className="border-l-4 border-primary pl-4 py-2 italic text-gray-700 bg-primary/5 my-4" {...props} />,
                 a: ({ node, ...props }) => <a className="text-primary hover:text-primary-dark underline" target="_blank" rel="noopener noreferrer" {...props} />,
-                code: ({ node, inline, ...props }) => inline ? (
-                  <code className="bg-gray-100 px-2 py-1 rounded text-sm text-gray-800" {...props} />
+                code: ({ node, className, ...props }) => className ? (
+                  <code className="block bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm" {...props} />
                 ) : (
-                  <code className="block bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4" {...props} />
+                  <code className="bg-gray-100 px-2 py-1 rounded text-sm text-gray-800" {...props} />
                 ),
                 pre: ({ node, ...props }) => <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4" {...props} />,
                 table: ({ node, ...props }) => <table className="border-collapse w-full my-4 border border-gray-200" {...props} />,
