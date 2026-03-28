@@ -6,7 +6,7 @@ stack: ["Next.js", "Express.js", "Flutter", "MySQL", "MiniO"]
 thumbnail: "/portofolio/mitraproperty.png"
 video_url : ""
 app_url: "https://mitrapropertysentul.com/"
-repo_url: " "
+repo_url: ""
 featured: true
 ---
 
