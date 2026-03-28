@@ -72,8 +72,8 @@ export default function Home() {
             <MarqueeFade side="left" className=" from-primary-light to-transparent" />
             <MarqueeContent speed={40}>
               {[
-                'hero.png',
-                'hero.png',
+                'mitra-property-logo.png',
+                'dinkes-logo.png',
                 'hero.png',
                 'hero.png',
                 'hero.png',
