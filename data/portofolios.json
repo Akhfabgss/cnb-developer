@@ -10,10 +10,10 @@
     },
     {
       "id": 2,
-      "title": "Mobile App for Food Delivery Service",
-      "description": "Created a cross-platform mobile app with Flutter, enabling users to order food from local restaurants, which led to a 25% growth in user base within the first three months.",
-      "image": "/images/portfolio/mobile-app-food-delivery.jpg",
-      "slug": "mobile-app-food-delivery",
+      "title": "Mitra Property App",
+      "description": "adalah sistem digital berbasis web dan mobile (Android) yang dirancang untuk membantu perusahaan dalam mengelola data properti sekaligus mendistribusikannya kepada calon pembeli secara lebih efektif.",
+      "image": "/portofolio/mitraproperty.png",
+      "slug": "mitra-property",
       "link": "https://www.example.com/portofolio2"
     },
     {
