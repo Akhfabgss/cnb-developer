@@ -23,6 +23,22 @@
       "image": "/images/portfolio/custom-crm-real-estate.jpg",
       "slug": "custom-crm-real-estate",
       "link": "https://www.example.com/portofolio3"
+    },
+    {
+      "id": 4,
+      "title": "Fast Fashion Web",
+      "description": "adalah platform berbasis web geospasial yang dirancang untuk mempermudah pengguna dalam menemukan lokasi toko pakaian (distro/butik) secara presisi.",
+      "image": "/portofolio/fast-fashion.png",
+      "slug": "fast-fashion-web",
+      "link": "https://www.example.com/portofolio4"
+    },
+    {
+      "id": 5,
+      "title": "poultrylink",
+      "description": "PoultryLink merupakan platform aplikasi penghubung antara peternak unggas dengan pembeli berbagai produk terkait unggas. Produk-produk yang tersedia dibagi ke dalam beberapa kategori utama, yaitu unggas hidup (ayam, bebek), telur, daging ayam, serta pakan ternak. Pembeli dapat membeli produk yang tersedia secara langsung ataupun melakukan pemesanan dalam jumlah besar untuk kebutuhan bisnis.",
+      "image": "/portofolio/poultrylink.png",
+      "slug": "poultrylink",
+      "link": "https://www.example.com/portofolio5"
     }
   ]
 }
