@@ -1,5 +1,5 @@
 ---
-title: "PoultryLink: Marketplace Unggas Terintegrasi"
+title: "PoultryLink: Marketplace Unggas"
 date: "2026-03-28"
 category: [Business, Website, Mobile]
 stack: ["Laravel API", "Supabase", "JavaScript", "CSS", "HTML"]
