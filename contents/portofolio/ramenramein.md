@@ -5,7 +5,7 @@ category: [Company Profile, Website, Desktop, Mobile]
 stack: ["Next.js", "React", "Supabase", "PostgreSQL"]
 thumbnail: "/portofolio/ramenramein.png"
 video_url : ""
-app_url: "https://ramenramein.vercell.app/"
+app_url: "https://ramenramein.vercel.app/"
 repo_url: "https://github.com/Aroneru/RAMENRAMEiN-BackEnd"
 featured: true
 ---
