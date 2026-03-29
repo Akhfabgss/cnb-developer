@@ -31,6 +31,14 @@
       "image": "/portofolio/agridation-web.png",
       "slug": "agridation",
       "link": "https://www.example.com/portofolio4"
+    },
+    {
+      "id": 5,
+      "title": "RAMENRAMEiN",
+      "description": "Platform web modern untuk profil restoran RAMENRAMIN dan administrasi komunikasi pelanggan",
+      "image": "/portofolio/ramenramein.png",
+      "slug": "ramenramein",
+      "link": "https://www.example.com/portofolio5"
     }
   ]
 }

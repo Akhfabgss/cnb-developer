@@ -3,8 +3,38 @@ import GridPattern from '@/components/ui/grid-pattern'
 import { Marquee, MarqueeContent, MarqueeFade, MarqueeItem } from '@/components/ui/marquee'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { Globe, Smartphone, Briefcase, Settings } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import Link from 'next/link'
 
-export default function Home() {
+interface BlogItem {
+  id: number
+  slug: string
+  title: string
+  date: string
+  category: string[]
+  description: string
+  image: string
+  author: string
+}
+
+async function getBlogs(): Promise<BlogItem[]> {
+  try {
+    const blogs = require('@/data/blogs.json')
+    return blogs.blogs
+  } catch (error) {
+    console.error('Error loading blogs:', error)
+    return []
+  }
+}
+
+export default async function Home() {
+  const blogs = await getBlogs()
+
+  const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  })
   return (
     <div className="w-full">
       {/* Hero Section */}
@@ -322,6 +352,65 @@ export default function Home() {
             <button className="px-8 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-primary transition duration-300">
               Lihat Selengkapnya
             </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full py-20 px-4 md:px-8 bg-white relative overflow-hidden">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="flex flex-col lg:flex-row lg:items-stretch gap-8 lg:gap-6">
+            {/* Left Panel */}
+            <div className="w-full lg:w-[360px] shrink-0 flex flex-col justify-between bg-gray-100 rounded-3xl p-8">
+              <div>
+                <span className="block w-24 h-0.5 bg-gray-800 mb-6" />
+                <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Berita</h2>
+                <p className="text-gray-700 text-lg leading-relaxed max-w-xs">
+                  Simak lebih lengkap terkait aktivitas Kami
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between mt-10">
+                <Link href="/blog" className="text-primary font-medium hover:text-primary-dark transition-colors duration-300">
+                  Selengkapnya
+                </Link>
+                <div className="flex items-center gap-3">
+                  <button className="w-12 h-12 rounded-xl bg-white border border-gray-200 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
+                    <ChevronLeft className="w-6 h-6" />
+                  </button>
+                  <button className="w-12 h-12 rounded-xl bg-white border border-gray-200 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300">
+                    <ChevronRight className="w-6 h-6" />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Cards */}
+            <div className="flex-1 overflow-x-auto pb-2 h-full">
+              <div className="flex gap-6 min-w-max h-full">
+                {blogs.map((blog) => (
+                  <Link key={blog.slug} href={`/blog/${blog.slug}`}>
+                    <article
+                      className="w-[320px] h-full bg-white rounded-3xl overflow-hidden border border-gray-200 hover:shadow-xl transition-shadow duration-300 cursor-pointer flex flex-col"
+                    >
+                      <div className="h-48 w-full overflow-hidden shrink-0">
+                        <img
+                          src={blog.image}
+                          alt={blog.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-6 flex flex-col flex-grow">
+                        <p className="text-sm text-gray-600 mb-4">{dateFormatter.format(new Date(blog.date))}</p>
+                        <h3 className="text-3xl font-bold text-gray-900 leading-tight mb-4">
+                          {blog.title}
+                        </h3>
+                        <p className="text-gray-700 leading-relaxed text-lg flex-grow">{blog.description}</p>
+                      </div>
+                    </article>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

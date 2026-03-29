@@ -1,0 +1,14 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "slug": "hello-world",
+      "title": "lorm ipsum dolor sit amet",
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "image": "/logo.png",
+      "date": "2024-03-20",
+      "author": "Tim Kodehana",
+      "category": ["Pengumuman"]
+    }
+  ]
+}
