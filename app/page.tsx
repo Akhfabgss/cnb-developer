@@ -74,7 +74,7 @@ export default function Home() {
               {[
                 'mitra-property-logo.png',
                 'dinkes-logo.png',
-                'hero.png',
+                'agridation-logo.png',
                 'hero.png',
                 'hero.png',
                 'hero.png',

@@ -23,6 +23,14 @@
       "image": "/portofolio/dinkes-cianjur.png",
       "slug": "dinkes-cianjur",
       "link": "https://www.example.com/portofolio3"
+    },
+    {
+      "id": 4,
+      "title": "Website Lomba Agridation",
+      "description": "adalah platform berbasis web yang dirancang untuk mengelola lomba Agridation, lomba nasional bertemakan pertanian yang diselenggarakan oleh seluruh himpunan mahasiswa vokasi IPB.",
+      "image": "/portofolio/agridation-web.png",
+      "slug": "agridation",
+      "link": "https://www.example.com/portofolio4"
     }
   ]
 }
