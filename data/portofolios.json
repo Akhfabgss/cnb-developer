@@ -23,6 +23,14 @@
       "image": "/images/portfolio/custom-crm-real-estate.jpg",
       "slug": "custom-crm-real-estate",
       "link": "https://www.example.com/portofolio3"
+    },
+    {
+      "id": 4,
+      "title": "RAMENRAMEiN",
+      "description": "Platform web modern untuk profil restoran RAMENRAMIN dan administrasi komunikasi pelanggan",
+      "image": "/portofolio/ramenramein.png",
+      "slug": "ramenramein",
+      "link": "https://www.example.com/portofolio4"
     }
   ]
 }
