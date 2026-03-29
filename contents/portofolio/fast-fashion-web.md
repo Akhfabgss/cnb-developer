@@ -24,7 +24,6 @@ Tantangan utama dalam membangun sistem ini adalah menyajikan data lokasi yang ba
 - **Spatial Data Management:** Implementasi **GeoJSON** untuk merepresentasikan fitur geografis toko, sehingga data lokasi dapat dibaca dengan mudah oleh library peta.
 - **Seamless Integration:** Memanfaatkan **Supabase** sebagai backend-as-a-service untuk penyimpanan data toko dan autentikasi yang cepat.
 - **Location Filtering:** Fitur untuk memfilter toko berdasarkan kategori atau wilayah tertentu yang langsung terupdate pada tampilan peta.
-- **Responsive Design:** Antarmuka yang dibangun dengan **Next.js**, memastikan pengalaman pengguna yang optimal baik di perangkat desktop maupun mobile.
 
 ### Cara Kerja (Workflow)
 
