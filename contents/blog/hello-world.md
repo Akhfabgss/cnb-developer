@@ -3,8 +3,8 @@ title: Hello World
 date: "2026-03-26"
 category: ["Pengumuman"]
 description: "lorem ipsum"
-image: "/logo.png"
-author: "Tim Kodehana"
+image: "/logo-c&b.png"
+author: "Tim C&B Developer"
 featured: true
 ---
 

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /_next/
 
-Sitemap: https://www.kodehana.com/sitemap.xml
+Sitemap: https://www.C&B Developer.com/sitemap.xml

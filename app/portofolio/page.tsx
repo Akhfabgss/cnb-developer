@@ -7,24 +7,24 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Portofolio Project',
-  description: 'Eksplorasi karya digital KodeHana, mulai dari aplikasi AI Bahasa Isyarat (Mauna) hingga solusi web modern berbasis Next.js.',
+  description: 'Eksplorasi karya digital C&B Developer, mulai dari aplikasi AI Bahasa Isyarat (Mauna) hingga solusi web modern berbasis Next.js.',
   openGraph: {
-    title: 'Koleksi Project Digital & AI | KodeHana',
+    title: 'Koleksi Project Digital & AI | C&B Developer',
     description: 'Lihat bagaimana kami membangun solusi inovatif dengan teknologi terbaru.',
-    url: 'https://www.kodehana.com/portofolio',
+    url: 'https://www.C&B Developer.com/portofolio',
     type: 'website',
     images: [
       {
         url: '/og-portfolio.png',
         width: 1200,
         height: 630,
-        alt: 'Daftar Portofolio KodeHana',
+        alt: 'Daftar Portofolio C&B Developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Portofolio Digital KodeHana',
+    title: 'Portofolio Digital C&B Developer',
     description: 'Showcase project Next.js, AI, dan Machine Learning.',
     images: ['/og-portfolio.png'],
   },

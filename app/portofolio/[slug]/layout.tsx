@@ -34,8 +34,8 @@ export async function generateMetadata({
     
     if (!match) {
       return {
-        title: 'Portfolio | KodeHana',
-        description: 'Portfolio project dari KodeHana',
+        title: 'Portfolio | C&B Developer',
+        description: 'Portfolio project dari C&B Developer',
       }
     }
 
@@ -45,14 +45,14 @@ export async function generateMetadata({
     const titleMatch = frontMatterStr.match(/title:\s*["']?(.*?)["']?$/m)
     const thumbnailMatch = frontMatterStr.match(/thumbnail:\s*["']?(.*?)["']?$/m)
     
-    const title = titleMatch ? titleMatch[1].trim() : 'Portfolio | KodeHana'
+    const title = titleMatch ? titleMatch[1].trim() : 'Portfolio | C&B Developer'
     const thumbnail = thumbnailMatch ? thumbnailMatch[1].trim() : '/og-main.png'
 
     return {
-      title: `${title} | KodeHana`,
+      title: `${title} | C&B Developer`,
       description: description,
       openGraph: {
-        title: `${title} - Portofolio KodeHana`,
+        title: `${title} - Portofolio C&B Developer`,
         description: description,
         type: 'article',
         images: [
@@ -66,7 +66,7 @@ export async function generateMetadata({
       },
       twitter: {
         card: 'summary_large_image',
-        title: `${title} - Portofolio KodeHana`,
+        title: `${title} - Portofolio C&B Developer`,
         description: description,
         images: [thumbnail || '/og-main.png'],
       },
@@ -74,8 +74,8 @@ export async function generateMetadata({
   } catch (error) {
     console.error('Error generating metadata:', error)
     return {
-      title: 'Portfolio | KodeHana',
-      description: 'Portfolio project dari KodeHana',
+      title: 'Portfolio | C&B Developer',
+      description: 'Portfolio project dari C&B Developer',
     }
   }
 }

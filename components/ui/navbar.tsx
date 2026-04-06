@@ -3,10 +3,13 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,13 +20,33 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleNavClick = (e: React.MouseEvent, href: string, sectionId?: string) => {
+    if (sectionId) {
+      e.preventDefault();
+      if (pathname !== '/') {
+        router.push('/');
+        setTimeout(() => scrollToSection(sectionId), 100);
+      } else {
+        scrollToSection(sectionId);
+      }
+      setIsMobileMenuOpen(false);
+    }
+  };
+
   const navItems = [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '#' },
-    { label: 'Service', href: '#' },
+    { label: 'About', href: '/', sectionId: 'about' },
+    { label: 'Service', href: '/', sectionId: 'services' },
     { label: 'Portfolio', href: '/portofolio' },
     { label: 'Berita', href: '/blog' },
-    { label: 'Contact', href: '#' },
+    { label: 'Contact', href: '/', sectionId: 'contact' },
   ];
 
   return (
@@ -39,8 +62,8 @@ export function Navbar() {
         <Link href="/" className={`flex items-center gap-2 font-bold transition-all duration-500 ${
           isScrolled ? 'text-xl' : 'text-2xl'
         }`}>
-          
-          <img src="/logo.png" className={`transition-all duration-500 ${isScrolled ? 'w-32' : 'w-40'}`} alt="Kodehana Logo" />
+
+          <img src="/logo-c&b.png" className={`transition-all duration-500 ${isScrolled ? 'w-10' : 'w-12'}`} alt="C&B Developer Logo" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -51,6 +74,7 @@ export function Navbar() {
             <Link
               key={item.label}
               href={item.href}
+              onClick={(e) => item.sectionId ? handleNavClick(e, item.href, item.sectionId) : undefined}
               className={`text-gray-600 hover:text-gray-900 transition-all duration-300 font-medium ${
                 isScrolled ? 'text-xs' : 'text-sm'
               }`}
@@ -81,6 +105,7 @@ export function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
+                onClick={(e) => item.sectionId ? handleNavClick(e, item.href, item.sectionId) : undefined}
                 className="block text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium"
               >
                 {item.label}

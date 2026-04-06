@@ -43,7 +43,7 @@ export default async function Home() {
           {/* Title */}
           <div className="text-center mb-8 md:mb-12">
             <BlurText
-              text="Bangun Masa Depan Digital Bisnis Anda Bersama Kodehana"
+              text="Bangun Masa Depan Digital Bisnis Anda Bersama C&B Developer"
               delay={50}
               className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900"
               animateBy="letters"
@@ -64,9 +64,14 @@ export default async function Home() {
 
             {/* CTA*/}
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+              <a
+                href="https://wa.me/6287899235711"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 rounded-lg transition duration-300 text-center"
+              >
                 Konsultasi Gratis Sekarang
-              </button>
+              </a>
               <button className="bg-transparent hover:bg-primary-light text-primary hover:text-white font-bold py-3 px-6 rounded-lg border border-primary transition duration-300">
                 Lihat Portofolio
               </button>
@@ -102,16 +107,16 @@ export default async function Home() {
             <MarqueeFade side="left" className=" from-primary-light to-transparent" />
             <MarqueeContent speed={40}>
               {[
-                'mitra-property-logo.png',
-                'dinkes-logo.png',
-                'agridation-logo.png',
-                'hero.png',
-                'hero.png',
-                'hero.png',
-                'hero.png',
-                'hero.png',
-                'hero.png',
-                'hero.png',
+                'logo/logo-mitraproperty.png',
+                'logo/logo-dinkes.png',
+                'logo/logo-explora.png',
+                'logo/logo-Pixelune.png',
+                'logo/logo-InspiraDaya.png',
+                'logo/logo-kodehana.png',
+                'logo/logo-nilacare.png',
+                'logo/logo-giziku.png',
+                'logo/logo-omegajala.jpg',
+                'logo/logo-emeng.png',
               ].map((logo, i) => (
                 <MarqueeItem key={i} className="mx-6">
                   <div className="flex items-center justify-center h-32 w-48  grayscale opacity-80 hover:opacity-100 transition-opacity overflow-hidden ">
@@ -130,20 +135,20 @@ export default async function Home() {
       </section>
 
       {/* About Us */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
+      <section id="about" className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-start gap-8 md:gap-12">
             {/* Left Content */}
             <div className="w-full md:w-1/2 flex flex-col justify-center space-y-6">
               <div>
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-                  Tentang <span className="text-primary">Kodehana</span>
+                  Tentang <span className="text-primary">C&B Developer</span>
                 </h2>
                 <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                  Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                  C&B Developer adalah creative IT agency yang berfokus pada transformasi digital untuk bisnis di Indonesia. Kami menggabungkan kreativitas, teknologi terkini, dan pemahaman mendalam terhadap kebutuhan pasar lokal.
                 </p>
                 <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                  Dengan pengalaman bertahun-tahun melayani ratusan klien dari berbagai industri, kami berkomitmen menghadirkan solusi digital yang tidak hanya indah secara visual, tetapi juga fungsional, skalabel, dan mampu mendorong pertumbuhan bisnis Anda ke level berikutnya.
                 </p>
               </div>
             </div>
@@ -154,7 +159,7 @@ export default async function Home() {
                 {/* Main Image */}
                 <img
                   src="/hero.png"
-                  alt="About Kodehana"
+                  alt="About C&B Developer"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -164,7 +169,7 @@ export default async function Home() {
       </section>
 
       {/* Our Services - Bento Grid */}
-      <section className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
+      <section id="services" className="w-full py-20 px-4 md:px-8 bg-gray-50 relative">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
@@ -177,7 +182,7 @@ export default async function Home() {
             <div 
               className="md:col-span-2 border-2 border-dashed border-gray-200 md:row-span-2 rounded-2xl p-8 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
               style={{
-                backgroundImage: 'url(/hero.png)',
+                backgroundImage: 'url(/layanan1.jpg)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }}
@@ -197,7 +202,7 @@ export default async function Home() {
             <div 
               className="md:row-span-2 border-2 border-dashed border-gray-200 rounded-2xl p-6 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
               style={{
-                backgroundImage: 'url(/mobile-service.webp)',
+                backgroundImage: 'url(/layanan2.webp)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }}
@@ -217,7 +222,7 @@ export default async function Home() {
             <div 
               className="border-2 border-dashed border-gray-200 rounded-2xl p-6 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
               style={{
-                backgroundImage: 'url(/hero.png)',
+                backgroundImage: 'url(/layanan3.jpg)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }}
@@ -237,7 +242,7 @@ export default async function Home() {
             <div 
               className="md:col-span-2 border-2 border-dashed border-gray-200 rounded-2xl p-8 flex flex-col justify-end hover:shadow-xl transition-shadow duration-300 cursor-pointer group relative overflow-hidden"
               style={{
-                backgroundImage: 'url(/hero.png)',
+                backgroundImage: 'url(/layanan4.jpg)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
               }}
@@ -267,7 +272,7 @@ export default async function Home() {
               </h2>
             </div>
             <p className="text-lg text-blue-100">
-              Berikut adalah beberapa project yang pernah di kerjakan oleh kodehana
+              Berikut adalah beberapa project yang pernah di kerjakan oleh C&B Developer
             </p>
           </div>
 
@@ -291,18 +296,18 @@ export default async function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {[
               {
-                title: 'Santorini Villa',
-                description: 'Luxury villa overlooking the Aegean Sea, offering stunning views and a world-class amenity.',
+                title: 'Website E-Commerce Fashion',
+                description: 'Platform belanja online modern dengan fitur personalisasi produk dan sistem pembayaran terintegrasi.',
                 image: '/hero.png',
               },
               {
-                title: 'Swiss Chalet',
-                description: 'Cosy wooden chalet nestled in the Swiss Alps, perfect for a relaxing mountain retreat.',
+                title: 'Aplikasi Manajemen Inventaris',
+                description: 'Sistem pengelolaan stok dan logistik real-time untuk perusahaan distribusi skala nasional.',
                 image: '/hero.png',
               },
               {
-                title: 'Nama Project',
-                description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod',
+                title: 'Platform E-Learning Interaktif',
+                description: 'Sistem pembelajaran daring yang memudahkan institusi pendidikan mengelola kelas dan materi secara digital.',
                 image: '/mobile-service.webp',
               },
               
@@ -439,10 +444,10 @@ export default async function Home() {
               <Accordion className="space-y-3">
                 <AccordionItem value="item-1">
                   <AccordionTrigger className="bg-gray-50 hover:bg-gray-100 px-6 py-4 rounded-lg font-semibold text-gray-900 transition-all duration-300">
-                    Apa itu Kodehana dan apa layanan yang ditawarkan?
+                    Apa itu C&B Developer dan apa layanan yang ditawarkan?
                   </AccordionTrigger>
                   <AccordionContent className="px-6 py-4 text-gray-600 bg-gray-50 rounded-lg">
-                    Kodehana adalah creative IT agency yang menyediakan solusi digital lengkap termasuk website development, mobile app development, dan digital business solutions.
+                    C&B Developer adalah creative IT agency yang menyediakan solusi digital lengkap termasuk website development, mobile app development, dan digital business solutions.
                   </AccordionContent>
                 </AccordionItem>
 
@@ -559,22 +564,22 @@ export default async function Home() {
                   {
                     name: 'Jenny',
                     username: '@jenny',
-                    body: 'Kami evaluasi multiple solutions, tapi ini langsung menonjol. Cepat, scalable, dan thoughtfully designed untuk growing teams.',
+                    body: 'Kami evaluasi banyak solusi, tapi platform ini langsung menonjol. Cepat, skalabel, dan dirancang dengan sangat baik untuk tim yang berkembang.',
                   },
                   {
                     name: 'Alex Rivera',
                     username: '@alexrivera',
-                    body: 'Onboarding process sangat smooth. Tim kami productive dari hari pertama. Support team juga very responsive dan helpful.',
+                    body: 'Proses onboarding sangat lancar. Tim kami langsung produktif dari hari pertama. Tim support juga sangat responsif dan membantu.',
                   },
                   {
                     name: 'Maria Santos',
                     username: '@mariasantos',
-                    body: 'ROI yang kami dapat jauh melebihi ekspektasi. Investasi terbaik untuk infrastruktur teknologi perusahaan kami.',
+                    body: 'ROI yang kami dapatkan jauh melebihi ekspektasi. Ini adalah investasi terbaik untuk infrastruktur teknologi perusahaan kami.',
                   },
                   {
                     name: 'David Park',
                     username: '@davidpark',
-                    body: 'Tidak ada learning curve yang steep. Dashboard intuitif dan dokumentasi lengkap membuat semuanya sangat mudah.',
+                    body: 'Tidak ada kurva pembelajaran yang rumit. Dashboard-nya intuitif dan dokumentasi lengkap membuat semuanya sangat mudah.',
                   },
                 ].map((review, i) => (
                   <MarqueeItem key={`review-2-${i}`} className="mx-4">
@@ -604,7 +609,7 @@ export default async function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="w-full py-20 px-4 md:px-8 bg-primary-light ">
+      <section id="contact" className="w-full py-20 px-4 md:px-8 bg-primary-light ">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div>
             <h2 className="text-4xl md:text-5xl font-bold text-gray-100 mb-4">
@@ -615,9 +620,14 @@ export default async function Home() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors duration-300">
+            <a
+              href="https://wa.me/6287899235711"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 bg-primary text-white font-semibold rounded-lg hover:bg-primary-dark transition-colors duration-300 text-center"
+            >
               Konsultasi Gratis
-            </button>
+            </a>
           </div>
         </div>
       </section>

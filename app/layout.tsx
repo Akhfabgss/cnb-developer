@@ -20,11 +20,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   // 1. Dasar & Brand
   title: {
-    default: 'KodeHana - Solusi Digital Modern untuk Bisnis Anda',
-    template: '%s | KodeHana' // Otomatis nambahin "| KodeHana" di belakang judul halaman lain
+    default: 'C&B Developer - Solusi Digital Modern untuk Bisnis Anda',
+    template: '%s | C&B Developer' // Otomatis nambahin "| C&B Developer" di belakang judul halaman lain
   },
   description: 'Agency pembuatan website modern, optimasi SEO, dan implementasi Machine Learning profesional.',
-  metadataBase: new URL('https://www.kodehana.com'),
+
   
   // 2. Icon & Warna Browser
   icons: {
@@ -34,10 +34,9 @@ export const metadata: Metadata = {
   
   // 3. Open Graph Default (Jika di-share link home atau link tanpa meta)
   openGraph: {
-    title: 'KodeHana - Solusi Digital Modern untuk Bisnis Anda',
+    title: 'C&B Developer - Solusi Digital Modern untuk Bisnis Anda',
     description: 'Solusi digital modern untuk bisnis Anda. Website, SEO, dan AI profesional.',
-    url: 'https://www.kodehana.com',
-    siteName: 'KodeHana',
+    siteName: 'C&B Developer',
     locale: 'id_ID',
     type: 'website',
     images: [
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
         url: '/web.png', // Pastikan file 1200x630px ada di public/
         width: 1200,
         height: 630,
-        alt: 'KodeHana Digital Solutions',
+        alt: 'C&B Developer Digital Solutions',
       },
     ],
   },
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   // 4. Twitter Default
   twitter: {
     card: 'summary_large_image',
-    title: 'KodeHana - Digital Agency',
+    title: 'C&B Developer - Digital Agency',
     images: ['/web.png'],
   },
   
@@ -90,10 +89,10 @@ export default function RootLayout({
                 {/* Left - Logo & Description */}
                 <div className="space-y-4">
                   <div className="flex items-center gap-2">
-                    <img src="logo.png" alt="logo" className="w-40" />
+                    <img src="logo-c&b.png" alt="logo" className="w-16" />
                   </div>
                   <p className="text-gray-500 text-sm leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                    C&B Developer adalah creative IT agency yang membantu bisnis di Indonesia bertransformasi secara digital. Kami menghadirkan solusi website dan aplikasi yang skalabel, aman, dan memikat pengguna.
                   </p>
                 </div>
 
@@ -122,13 +121,13 @@ export default function RootLayout({
                   <div className="space-y-2">
                     <div className="flex items-center gap-3">
                       <Phone className="w-6 h-6 text-primary" />
-                      <span className="text-gray-700 font-medium">+62 8123 4567 890</span>
+                      <span className="text-gray-700 font-medium">+62 878-9923-5711</span>
                     </div>
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center gap-3">
                       <Mail className="w-6 h-6 text-primary" />
-                      <span className="text-gray-700 font-medium">loremipsum@gmail.com</span>
+                      <span className="text-gray-700 font-medium">cnbwebdevelopment@gmail.com</span>
                     </div>
                   </div>
                 </div>
@@ -141,7 +140,7 @@ export default function RootLayout({
             <div className="max-w-6xl mx-auto flex items-center justify-between flex-col md:flex-row gap-6">
               {/* Copyright */}
               <p className="text-gray-400 text-sm">
-                © 2025 Kodehana. All Rights Reserved.
+                © 2025 C&B Developer. All Rights Reserved.
               </p>
 
               {/* Social Media Icons */}

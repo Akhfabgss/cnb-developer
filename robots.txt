@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kodehana.com/sitemap.xml
+Sitemap: https://C&B Developer.com/sitemap.xml
